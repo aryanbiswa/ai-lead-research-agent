@@ -1,6 +1,6 @@
 # Wilmarcs Lead Research Agent
 
-Takes a CSV of Australian companies and returns a **researched, ranked review list**. Each row has industry, size band, city, likely buyer role, one recent timing signal, a 0–100 fit score with a one-line reason, and a first email draft (under 120 words) in which every fact links to its source page.
+Takes a CSV of companies from anywhere in the world and returns a **researched, ranked review list**. Each row has industry, size band, city, likely buyer role, one recent timing signal, a 0–100 fit score with a one-line reason, and a first email draft (under 120 words) in which every fact links to its source page. It was built for Wilmarcs, but it works for companies anywhere in the world and anyone in the world can use it.
 **Nothing is ever sent.** A person sets each row to Approve, Edit or Reject.
 
 ## Two ways to use it
