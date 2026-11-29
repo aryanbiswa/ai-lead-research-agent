@@ -3,29 +3,49 @@
 Takes a CSV of companies from anywhere in the world and returns a **researched, ranked review list**. Each row has industry, size band, city, likely buyer role, one recent timing signal, a 0–100 fit score with a one-line reason, and a first email draft (under 120 words) in which every fact links to its source page. It was built for Wilmarcs, but it works for companies anywhere in the world and anyone in the world can use it.
 **Nothing is ever sent.** A person sets each row to Approve, Edit or Reject.
 
+## Quick start (explore in 1 minute — no API key required)
+
+The repository includes a **pre-loaded 21-company sample run** (`demo_run/`) so anyone reviewing the project can immediately open the Lead Desk UI and explore ranked scores, verified source quotes, before/after email edits, the pilot funnel calculator, and Instantly exports without setting up an API key.
+
+**Windows (1-click):**
+1. Clone or download this repository (requires Python 3.10+).
+2. Double-click **`start_dashboard.bat`** — it automatically sets up a virtual environment (if needed), installs dependencies, loads the sample run, starts the local server, and opens the app in your browser.
+
+**macOS / Linux / Terminal:**
+```bash
+git clone https://github.com/aryanbiswa/wilmarcs-lead-agent.git
+cd wilmarcs-lead-agent
+./start.sh
+```
+Or run manually:
+```bash
+pip install -r requirements.txt
+python app.py --open    # starts local server and opens http://127.0.0.1:5000 in your browser
+```
+
+> **Want to run live research on a new CSV?** Copy `.env.example` to `.env` and add a free `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey), then restart the app.
+
 ## Two ways to use it
 **Web app (Lead Desk)** runs the whole assignment flow on one screen:
-1. **Upload** the Task 2 CSV.
+1. **Upload** the Task 2 CSV (or explore the bundled sample run right away).
 2. **Research (Task 1):** watch live progress. You get a ranked list in which each company expands to its facts, source links, evidence quote, score breakdown, draft and its own log. The full Log and Skipped tabs are there too, and you can download `review.xlsx`.
 3. **Edit drafts (Task 3):** the tool's draft stays as *before*, you write the *after* with a live word count, and you note what changed and why. Approve, edit or reject each one, pick your 5 best and 2 for before/after, and download the edited-drafts sheet.
 4. **Pilot plan:** a funnel calculator that works back from 6 projects a quarter to weekly emails, replies and calls. It also covers tools, spam prevention, the 3 Monday numbers and the top 2 risks, and downloads as a one-page plan.
 5. **Hand-off:** approved drafts become an Instantly-ready CSV, or can be pushed by API into a **paused** campaign, with read-only tracking. The app never starts a campaign or sends email.
 
-```bash
-python app.py        # open http://localhost:5000
-```
 **Command line:** `python run.py input/companies.csv` produces the same research output with no UI.
 
 ## Stack choice (two lines)
 Plain Python with direct calls to the Gemini free tier, DuckDuckGo search (free, no key) and `requests`/`trafilatura` for pages, with no agent framework.
 The brief's hardest rule is "every fact links to its page, never guess", and plain code lets us *check* each quote against the page it came from, which a framework would hide.
 
-## Run it
+## Run live research (optional)
 ```bash
 pip install -r requirements.txt
 cp .env.example .env            # then paste a free key from https://aistudio.google.com/apikey
                                 # optional: INSTANTLY_API_KEY=... INSTANTLY_CAMPAIGN_ID=... for the hand-off push
-python run.py input/companies.csv            # writes output/review.xlsx (+ review.csv, run_log.jsonl)
+python app.py --open                         # web UI
+python run.py input/companies.csv            # CLI: writes output/review.xlsx (+ review.csv, run_log.jsonl)
 python run.py input/companies.csv --limit 3  # quick test
 python run.py --approved output/review.xlsx  # after review: lists rows marked Approve (still sends nothing)
 ```
@@ -102,7 +122,9 @@ CSV -> dedupe -> gather public sources -> LLM extracts facts + verbatim quotes -
 ## Repo map
 | Path | What it is |
 |---|---|
+| `start_dashboard.bat`, `start.sh` | One-click launchers (Windows / macOS & Linux) |
 | `app.py`, `templates/`, `static/` | The Lead Desk web app |
+| `demo_run/task2-sample/` | Pre-loaded 21-company sample run for instant demo mode |
 | `run.py` | Command-line entry point |
 | `leadagent/` | Pipeline modules: inputs, fetch, research, extract (with verification), score, draft, report, funnel, instantly |
 | `input/companies.csv` | The 20 Task 2 companies, plus 2 test rows (a duplicate and a dead website) |

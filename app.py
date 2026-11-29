@@ -6,16 +6,20 @@
   4. Pilot plan: funnel targets, Monday metrics, risks (downloadable)
   5. Hand-off: Instantly CSV or push into a PAUSED campaign. Nothing is ever sent from here.
 
-Run:  python app.py   then open http://localhost:5000
+Run:  python app.py --open   then open http://localhost:5000
 """
+import argparse
 import csv
 import io
 import json
 import os
 import re
+import shutil
+import socket
 import threading
 import time
 import uuid
+import webbrowser
 from datetime import datetime
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, url_for
@@ -30,6 +34,7 @@ from leadagent.report import write_outputs
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(ROOT, "runs")
+DEMO_RUNS = os.path.join(ROOT, "demo_run")
 SAMPLE_CSV = os.path.join(ROOT, "input", "companies.csv")
 os.makedirs(RUNS, exist_ok=True)
 
@@ -68,7 +73,21 @@ def meta(run_id):
     return read_json(os.path.join(run_dir(run_id), "meta.json"), {})
 
 
+def seed_demo_runs():
+    """Copy bundled demo run(s) into runs/ when runs/ has no saved runs yet."""
+    if not os.path.isdir(DEMO_RUNS):
+        return
+    if any(os.path.isfile(os.path.join(RUNS, rid, "meta.json")) for rid in os.listdir(RUNS)):
+        return
+    for rid in sorted(os.listdir(DEMO_RUNS)):
+        src = os.path.join(DEMO_RUNS, rid)
+        dst = os.path.join(RUNS, rid)
+        if os.path.isfile(os.path.join(src, "meta.json")) and not os.path.exists(dst):
+            shutil.copytree(src, dst)
+
+
 def all_runs():
+    seed_demo_runs()
     out = []
     for rid in sorted(os.listdir(RUNS), reverse=True):
         m = read_json(os.path.join(RUNS, rid, "meta.json"), None)
@@ -342,5 +361,29 @@ def linkify(text):
     return Markup(t.replace("\n", "<br>"))
 
 
+def _pick_port(preferred: int, host: str) -> int:
+    """Return preferred port if free, otherwise the next available port nearby."""
+    for port in range(preferred, preferred + 11):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex((host if host != "0.0.0.0" else "127.0.0.1", port)) != 0:
+                return port
+    return preferred
+
+
 if __name__ == "__main__":
-    app.run(debug=False, port=int(os.getenv("PORT", "5000")), threaded=True)
+    ap = argparse.ArgumentParser(description="Wilmarcs Lead Desk web app")
+    ap.add_argument("--open", action="store_true", help="open the web app in your default browser")
+    ap.add_argument("--port", type=int, default=0, help="port to listen on (default: $PORT or 5000)")
+    ap.add_argument("--host", default=os.getenv("HOST", "127.0.0.1"), help="host interface to bind")
+    cli_args = ap.parse_args()
+
+    seed_demo_runs()
+    env_port = os.getenv("PORT")
+    preferred_port = cli_args.port or (int(env_port) if env_port else 5000)
+    port = preferred_port if (cli_args.port or env_port) else _pick_port(preferred_port, cli_args.host)
+    url = f"http://{'127.0.0.1' if cli_args.host == '0.0.0.0' else cli_args.host}:{port}"
+
+    if cli_args.open or os.getenv("OPEN_BROWSER") == "1":
+        threading.Timer(1.0, webbrowser.open, args=(url,)).start()
+    print(f"Wilmarcs Lead Desk running at {url}")
+    app.run(debug=False, host=cli_args.host, port=port, threaded=True)

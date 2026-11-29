@@ -1,0 +1,142 @@
+{
+ "id": "task2-sample",
+ "source": "Sample demo — Task 2 list (21 companies)",
+ "created": "2026-11-11T11:17:42",
+ "status": "done",
+ "total": 21,
+ "done": 21,
+ "limit": 0,
+ "cache": true,
+ "skipped": 1,
+ "current": [],
+ "finished": [
+  {
+   "company": "Pinnacle Investment Management Group",
+   "score": 82,
+   "draft": true,
+   "flags": "2 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Ingenia Communities Group",
+   "score": 48,
+   "draft": true,
+   "flags": "4 page(s) failed to load (see Log); RED FLAG: Warburg Pincus raised its takeover offer for Ingenia Communities Group to "
+  },
+  {
+   "company": "Breville Group",
+   "score": 70,
+   "draft": true,
+   "flags": "3 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Metcash",
+   "score": 85,
+   "draft": true,
+   "flags": "2 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Perpetual",
+   "score": 70,
+   "draft": true,
+   "flags": "5 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Orora",
+   "score": 95,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Cleanaway Waste Management",
+   "score": 54,
+   "draft": false,
+   "flags": "1 page(s) failed to load (see Log); no verified, dated timing signal: needs human research"
+  },
+  {
+   "company": "Bapcor",
+   "score": 50,
+   "draft": true,
+   "flags": "4 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Symal Group",
+   "score": 99,
+   "draft": true,
+   "flags": "3 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Lovisa Holdings",
+   "score": 75,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "IQPC Australia",
+   "score": 37,
+   "draft": false,
+   "flags": "2 page(s) failed to load (see Log); no verified, dated timing signal: needs human research"
+  },
+  {
+   "company": "Mumbrella Media",
+   "score": 77,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Terrapinn Australia",
+   "score": 45,
+   "draft": false,
+   "flags": "3 page(s) failed to load (see Log); no verified, dated timing signal: needs human research"
+  },
+  {
+   "company": "Sydney Festival",
+   "score": 90,
+   "draft": true,
+   "flags": "4 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Destination NSW",
+   "score": 45,
+   "draft": false,
+   "flags": "no verified, dated timing signal: needs human research"
+  },
+  {
+   "company": "Diversified Communications Australia",
+   "score": 84,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Australasian Exhibitions & Events",
+   "score": 37,
+   "draft": false,
+   "flags": "1 page(s) failed to load (see Log); no verified, dated timing signal: needs human research"
+  },
+  {
+   "company": "Melbourne International Comedy Festival",
+   "score": 84,
+   "draft": true,
+   "flags": "4 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Australian Grand Prix Corporation",
+   "score": 84,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Australian Fashion Festival",
+   "score": 84,
+   "draft": true,
+   "flags": "1 page(s) failed to load (see Log)"
+  },
+  {
+   "company": "Broken Site Test Pty Ltd",
+   "score": 0,
+   "draft": false,
+   "flags": "1 page(s) failed to load (see Log); no readable public pages; nothing researched"
+  }
+ ],
+ "finished_at": "2026-11-11T11:18:51",
+ "drafts": 15
+}

@@ -1,0 +1,62 @@
+{
+ "Symal Group": {
+  "subject": "Your first AASB S2 report, on film",
+  "status": "Approve",
+  "top5": true,
+  "showcase": true,
+  "body": "Hi {{first_name}},\n\nSymal's FY26 Annual Report includes your first mandatory climate disclosure under AASB S2 [1]. That's a lot of careful work that most clients and future staff will never read.\n\nWilmarcs makes CSR and impact films for listed companies. For Symal, I'd film two or three of your crews on live sites, showing the sustainability work behind the numbers, as a 2-minute film plus social cut-downs. Projects typically start from AUD 8,000.\n\nWorth a 15-minute call in the next two weeks?\n\n[Your name]\nWilmarcs Sydney\n\nNot relevant? Reply 'no' and I won't follow up.",
+  "note": "Removed '26 October 2026': it was the web page's date, not the report's release date, and the evidence quote doesn't contain it, so the claim wasn't backed by its source. Swapped the generic 'bring the report's stories to life' for a concrete shoot plan (crews on live sites, 2-min film + cut-downs), added an AUD 8,000 anchor so the call self-qualifies, a first-name merge tag, and a subject that names the AASB S2 moment.",
+  "email": "",
+  "first_name": ""
+ },
+ "Orora": {
+  "subject": "50 years at Revesby",
+  "status": "Approve",
+  "top5": true,
+  "showcase": true,
+  "body": "Hi {{first_name}},\n\nCongratulations on 50 years of can manufacturing at Revesby [1]. Half a century at one site is a rare story, and the people on that floor are the best ones to tell it.\n\nWilmarcs is a corporate film studio with a Sydney crew, so shooting at Revesby is simple. We'd make a 2-3 minute anniversary film: long-serving staff, the line today and what comes next, plus cut-downs for LinkedIn and careers. Projects typically start from AUD 8,000.\n\nOpen to a 15-minute call in the next two weeks?\n\n[Your name]\nWilmarcs Sydney\n\nNot relevant? Reply 'no' and I won't follow up.",
+  "note": "The tool wrote 'Based in Hawthorn [3], we would love to help', which reads as if Wilmarcs is in Hawthorn (it's Orora's head office), and pitched a company anniversary when the milestone is one site's. Reframed it as the Revesby site's 50 years, used our real advantage (a Sydney crew near Revesby), gave a concrete shot list and an AUD anchor, and cut the subject to 4 words.",
+  "email": "",
+  "first_name": ""
+ },
+ "Metcash": {
+  "subject": "Your 2026 ESG Report, told by store owners",
+  "status": "Approve",
+  "top5": true,
+  "body": "Hi {{first_name}},\n\nI read Metcash's 2026 ESG Report [1]. The strongest stories in it sit with the independent retailers you supply [2], and they rarely make it past the PDF.\n\nWe'd film three independent store owners in a 2-minute CSR film, each showing one commitment from the report in practice, with cut-downs for your retailer network. Wilmarcs' Sydney crew handles the shoot; projects typically run AUD 8,000-40,000.\n\nWorth a 15-minute call in the next two weeks?\n\n[Your name]\nWilmarcs Sydney\n\nNot relevant? Reply 'no' and I won't follow up.",
+  "note": "Cut the vague opener, led with a specific angle (independent retailers as the storytellers) and a concrete format, and added a price range.",
+  "showcase": false,
+  "email": "",
+  "first_name": ""
+ },
+ "Melbourne International Comedy Festival": {
+  "subject": "Filming the 2027 Comedy Festival",
+  "status": "Approve",
+  "top5": true,
+  "body": "Hi {{first_name}},\n\nWith registrations open for the 2027 Festival, 24 March to 18 April [1], now is when coverage gets locked in.\n\nWilmarcs shoots multicam event films and same-week highlight reels. For a four-week festival I'd suggest a weekly 60-second highlight for socials, plus a closing-night aftermovie that helps sell the next program to sponsors. Projects typically start from AUD 8,000.\n\nCould we book 15 minutes in the next two weeks?\n\n[Your name]\nWilmarcs Sydney\n\nNot relevant? Reply 'no' and I won't follow up.",
+  "note": "Turned a generic offer into a plan that fits a 4-week festival (weekly socials + closing aftermovie for sponsors) and added an AUD anchor.",
+  "showcase": false,
+  "email": "",
+  "first_name": ""
+ },
+ "Australian Fashion Festival": {
+  "subject": "The first Australian Fashion Festival, on film",
+  "status": "Approve",
+  "top5": true,
+  "body": "Hi {{first_name}},\n\nThe first PayPal Australian Fashion Festival runs 19 February to 6 March 2027 [1]: 30 years on, under a new name.\n\nThat first edition deserves a film that launches the new brand as much as it covers the runway. We'd run multicam on the key shows, then deliver a same-week aftermovie plus partner cut-downs for your sponsors. Projects typically start from AUD 8,000.\n\nOpen to a 15-minute call in the next two weeks?\n\n[Your name]\nWilmarcs Sydney\n\nNot relevant? Reply 'no' and I won't follow up.",
+  "note": "Used the rebrand (the real story) instead of just the dates, tied the film to launching the new name, and added sponsor cut-downs and an AUD anchor.",
+  "showcase": false,
+  "email": "",
+  "first_name": ""
+ },
+ "Pinnacle Investment Management Group": {
+  "status": "Reject",
+  "note": "Wrong signal: the tool read 'for the first time in its 20-year history' (an inflows milestone in a news article) as an anniversary. Re-draft from the 2026 Corporate Sustainability Report instead.",
+  "body": "",
+  "subject": "",
+  "top5": false,
+  "showcase": false,
+  "email": "",
+  "first_name": ""
+ }
+}

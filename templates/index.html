@@ -5,7 +5,17 @@
 <p class="sub">Upload the Task 2 list (company, website). The tool reads each company's public pages, finds a dated timing signal,
 scores fit and drafts a first email in which every fact links to its source. Nothing is sent.</p>
 
-{% if not key_ok %}<div class="notice red">GEMINI_API_KEY is not set. Add it to <span class="mono">.env</span> and restart.</div>{% endif %}
+{% if not key_ok %}
+<div class="notice">
+  <strong>Demo mode</strong> (no <span class="mono">GEMINI_API_KEY</span> in <span class="mono">.env</span>):
+  {% if runs %}
+  explore the pre-loaded run on the right — inspect evidence quotes, edit drafts, check the pilot plan, and export for Instantly.
+  <a class="btn small" style="margin-left:8px" href="{{ url_for('run_page', run_id=runs[0].id) }}">Open sample run →</a>
+  {% else %}
+  add a free <span class="mono">GEMINI_API_KEY</span> to <span class="mono">.env</span> and restart to run live research.
+  {% endif %}
+</div>
+{% endif %}
 
 <div class="grid g2">
   <form class="panel" method="post" action="{{ url_for('create_run') }}" enctype="multipart/form-data">
@@ -17,7 +27,10 @@ scores fit and drafts a first email in which every fact links to its source. Not
       <div><label>Only first N companies (0 = all)</label><input type="number" name="limit" value="0" min="0"></div>
       <div><label>&nbsp;</label><label style="font-weight:500"><input type="checkbox" name="fresh"> Ignore cache (re-research from scratch)</label></div>
     </div>
-    <p style="margin-top:14px"><button class="btn primary" {{ 'disabled' if not key_ok }}>Run research</button></p>
+    <p style="margin-top:14px">
+      <button class="btn primary" {{ 'disabled' if not key_ok }}>Run research</button>
+      {% if not key_ok %}<span class="small muted" style="margin-left:8px">Add <span class="mono">GEMINI_API_KEY</span> in <span class="mono">.env</span> to enable live runs</span>{% endif %}
+    </p>
   </form>
 
   <div class="panel">

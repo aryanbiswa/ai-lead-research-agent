@@ -1,5 +1,7 @@
 .env
 .cache/
+.venv/
+venv/
 runs/
 __pycache__/
 *.pyc
