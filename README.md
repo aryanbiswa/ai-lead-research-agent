@@ -13,8 +13,8 @@ The repository includes a **pre-loaded 21-company sample run** (`demo_run/`) so 
 
 **macOS / Linux / Terminal:**
 ```bash
-git clone https://github.com/aryanbiswa/wilmarcs-lead-agent.git
-cd wilmarcs-lead-agent
+git clone https://github.com/aryanbiswa/ai-lead-research-agent.git
+cd ai-lead-research-agent
 ./start.sh
 ```
 Or run manually:
